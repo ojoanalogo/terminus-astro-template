@@ -1,6 +1,7 @@
 ---
 import Card from "../components/ui/Card.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../utils";
 ---
 
 <BaseLayout title="404: Not Found">
@@ -83,7 +84,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   <p class="text-secondary">
                     <span class="text-muted">02.</span> go back to
                     <a
-                      href="/"
+                      href={withBase("/")}
                       class="text-accent hover:text-accent underline focus:outline-none"
                     >
                       main page
@@ -92,7 +93,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   <p class="text-secondary">
                     <span class="text-muted">03.</span> explore
                     <a
-                      href="/blog"
+                      href={withBase("/blog")}
                       class="text-accent hover:text-accent underline focus:outline-none"
                     >
                       blog posts

@@ -1,4 +1,6 @@
 ---
+import { withBase } from "../utils";
+
 const { post } = Astro.props;
 
 const dateFormat = new Intl.DateTimeFormat("en-US", {
@@ -18,7 +20,7 @@ const postDate = getFormattedDate(date);
 
 <div class="flex flex-row gap-2 items-center text-sm">
   <time datetime={datetime} class="min-w-[120px]">{postDate}</time>
-  <a class="hover:underline hover:text-accent" href={`/blog/${post.slug}/`}>
+  <a class="hover:underline hover:text-accent" href={withBase(`/blog/${post.slug}/`)}>
     {post.data.title}
   </a>
 </div>
