@@ -2,6 +2,7 @@
 import ThemeToggle from "./ThemeToggle.astro";
 import "../styles/tooltip.css";
 import { NAV_LINKS } from "../config";
+import { withBase } from "../utils";
 
 const { navbarActiveItemID } = Astro.props;
 const activeClasses = ["text-accent", "font-semibold"];
@@ -22,7 +23,7 @@ const activeClasses = ["text-accent", "font-semibold"];
             <span class="text-secondary">$</span>
             <span class="text-muted">./</span>
             <a
-              href="/"
+              href={withBase("/")}
               target="_self"
               class="text-primary font-medium hover:text-accent transition-colors duration-200"
             >
@@ -38,7 +39,7 @@ const activeClasses = ["text-accent", "font-semibold"];
             NAV_LINKS.map((link) => {
               return (
                 <a
-                  href={link.redirect ? link.redirect : link.url}
+                  href={link.redirect ? link.redirect : withBase(link.url ?? "/")}
                   target={link.redirect ? "_blank" : "_self"}
                   id={link.id}
                   class:list={[

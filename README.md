@@ -115,6 +115,8 @@ Add new pages in the `src/pages/` directory. Astro uses file-based routing:
 - `src/pages/about.astro` → `/about`
 - `src/pages/contact/index.astro` → `/contact`
 
+When linking to your own pages or files in `public/`, wrap the path with `withBase()` from `src/utils` (e.g. `href={withBase("/about")}`) so the link keeps working when the site is deployed under a sub-path such as GitHub Pages' `/your-repo-name/`.
+
 ## 🚀 Deployment
 
 This template is configured for **automatic deployment to GitHub Pages** using GitHub Actions.

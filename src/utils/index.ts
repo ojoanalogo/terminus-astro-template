@@ -9,6 +9,16 @@ export function sortMDByDate(posts: CollectionEntry<"blog">[] = []) {
   );
 }
 
+/**
+ * Prefixes an internal, root-relative path with the configured `base`
+ * (e.g. `/terminus-astro-template` when deployed to GitHub Pages), so links
+ * keep working when the site isn't served from the domain root.
+ */
+export function withBase(path: string) {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  return `${base}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
 export function getBlogImage(slug: string, fileName: string) {
   const filename = path.parse(fileName);
   const name = filename.name;
